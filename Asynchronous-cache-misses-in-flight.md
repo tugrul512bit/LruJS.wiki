@@ -207,4 +207,4 @@ benchmark for image-smoothing for 105x105 sized image:
 
 ```
 
-There is no performance drop at all, even at 105x105, as all the cache-misses are hidden behind all item accesses even the cache-hits.
+There is no performance drop at all, even at 105x105, as all the cache-misses are hidden behind all item accesses even the cache-hits. For this particular example, 50k cache-hits effectively hided all of the 5125 cache-misses and even if they can't those 5125 misses hide each other.
