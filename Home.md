@@ -6,15 +6,16 @@ The "data loading from backing-store" algorithm is given by user in cache declar
 
 ```JavaScript
 let cache = new Lru(100, async function(key,callback){
-        // do something using key
-        // load data from a database or file
-        // or just compute some stuff that takes time
+        // cache-miss data-retrieval from backing-store
+            // do something using key
+              // load data from a database or file
+              // or just compute some stuff that takes time
         let result = myDataLoadAlgorithm(key);
      	callback(result);
 },100000000 /* cache element lifetime milliseconds */);
 ```
 
-then it uses this backing-store function whenever RAM can not hold some of cached content anymore (which picks a victim slot in the LRU to be refreshed of its value).
+then it uses this backing-store function whenever RAM can not hold some of cached content anymore (which picks a victim slot in the LRU to be refreshed of its value). In other words, this is what cache-miss algorithm runs after finding a victim slot to fill with new data.
 
 Getting values is as easy as this: 
 
