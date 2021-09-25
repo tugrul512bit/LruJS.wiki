@@ -1,4 +1,4 @@
-The number of asynchronous cache-misses in-flight affects performance depending on size of cache and latency of backing-store algorithm. Here is a simple benchmark that tests the scaling on number of cache misses in-flight:
+The number of asynchronous cache-misses in-flight affects performance depending on size of cache, latency of backing-store algorithm and number of cache-hits. Here is a simple benchmark that tests the scaling on number of cache misses in-flight:
 
 * allocates cache that is big enough for 100x100 pixels of image
 * continuously increases size of image until 105x105
