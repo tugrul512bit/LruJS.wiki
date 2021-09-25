@@ -4,7 +4,7 @@ The type of cache in this project is passive. It loads necessary values into cac
 
 The "data loading from backing-store" algorithm is given by user in cache declaration part like this:
 
-`
+`JavaScript
 let cache = new Lru(100, async function(key,callback){
         // do something using key
         // load data from a database or file
@@ -19,7 +19,7 @@ then it uses this backing-store function whenever RAM can not hold some of cache
 
 Getting values is as easy as this: 
 
-`
+`JavaScript
 
 cache.get(5, function(result){ console.log(result); });
 cache.getMultiple(function(results){ console.log(results); }, 5, 6, 7, 8 ,9, 10);
