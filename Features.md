@@ -1,4 +1,4 @@
-**Flush:** writes all edited cache slots to backing-store and sets them as out-of-date. This should not be used asynchronously with gets and sets.
+**Flush:** writes all edited cache slots to backing-store and sets them as out-of-date. This should not be used asynchronously with gets and sets because flush operation first waits for all get/set operations to complete and then starts (asynchronously) iterating all cache slots. Any concurrent get/set operation added after the flush call may or may not increase the flush completion time and is not guaranteed to be included in the flushing operation.
 
 **Set:** Asynchronously writes a value to cache and cache decides where to keep the data (RAM or backing-store).
 
