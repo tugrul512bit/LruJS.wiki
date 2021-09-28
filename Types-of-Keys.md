@@ -1,3 +1,72 @@
+Any type of key can be given. Underlying key-value storage is ```new Key()```. Cache-miss performance with Map is better than using plain object. 
+
+Benchmark for 1000000 string keys (in milliseconds unit):
+
+
+
+Output:
+
+```
+805
+1385
+1462
+765
+762
+776
+760
+756
+757
+762
+768
+```
+
+
+Benchmark for 1000000 integer keys (in milliseconds unit):
+
+
+
+Output:
+
+```
+775
+1309
+1303
+732
+734
+732
+715
+730
+732
+733
+722
+
+```
+
+It runs at nearly same speed for integers and strings (of several characters)
+
+Object keys (milliseconds per 1000000 get requests):
+
+```
+1791
+2299
+2416
+1430
+1472
+1403
+1390
+1434
+1474
+1344
+1353
+
+```
+
+Object keys have half performance compared to strings and integers. 
+
+Test system: FX8150 at 2.1GHz, 1 channel DDR3 1600MHz RAM (4GB), Ubuntu 18.04 LTS, NodeJs 14.12
+
+**Old version:**
+
 Cache was tested for integer keys and string keys. Both work ok but integer keys tend to perform a bit better than string keys as the underlying data-structure that stores keys becomes an array or a map. On the other hand, any object as key should be ok as long as it is stringified on user and parsed on cache.
 
 ```JavaScript
