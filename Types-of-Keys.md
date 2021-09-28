@@ -84,3 +84,62 @@ Object keys, all cache-hits:
 ```
 
 Seems like object keys are fastest but I had to add an array to hold their references so that they are not anonymous/temporary for the cache (which makes them unique for each even if they are same stringify result).
+
+Integer keys, 99% cache-misses:
+
+```
+1464ms      cache hit=0.988%
+1806ms      cache hit=1.0018%
+1921ms      cache hit=1.0045%
+1221ms      cache hit=0.9981%
+1374ms      cache hit=1.0122%
+1189ms      cache hit=1.0092%
+1366ms      cache hit=1.0006%
+1219ms      cache hit=1.0184%
+1199ms      cache hit=0.9956%
+1184ms      cache hit=1.0009%
+1184ms      cache hit=1.0013%
+
+```
+
+String keys, 99% cache-misses:
+
+```
+1879ms      cache hit=0.9889%
+2484ms      cache hit=0.9998%
+1716ms      cache hit=0.9883%
+1933ms      cache hit=0.996%
+1701ms      cache hit=1.0255%
+1847ms      cache hit=0.9996%
+1688ms      cache hit=0.996%
+1890ms      cache hit=0.9981%
+1676ms      cache hit=1.0122%
+1886ms      cache hit=1.0199%
+1693ms      cache hit=0.9989%
+
+```
+
+Since more bytes are involved with strings, it is normal to have memory-intensive functions slowed-down.
+
+Object keys, 100% cache-misses:
+
+```
+1654ms      cache hit=0%
+1628ms      cache hit=0%
+1176ms      cache hit=0%
+1337ms      cache hit=0%
+1248ms      cache hit=0%
+1310ms      cache hit=0%
+1305ms      cache hit=0%
+1297ms      cache hit=0%
+1270ms      cache hit=0%
+1295ms      cache hit=0%
+1290ms      cache hit=0%
+```
+
+If FX8150 at 2.1GHz + 1 channel memory can do 2000 cache-hits per millisecond for object keys, then a new CPU at 4.2GHz should do at least 5000 cache-hits per millisecond. Also cache-miss performance of "780 operations per millisecond" shouldn't be a problem for 
+
+* file-reading from NVME/SSD
+* socket I/O
+* downloading web documents
+* updating/reading a database
