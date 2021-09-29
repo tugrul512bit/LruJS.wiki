@@ -7,8 +7,6 @@ Setting multiple values with local synchronization:
         pairs.push({key:5, value:100});
     }
 
-    let bench_time = Date.now();
-
     for(let i=0;i<N_access;i+=N_concurrency)
     {
         /* constant key = only 1 database-read should happen */
