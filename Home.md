@@ -1,6 +1,6 @@
 Welcome to the LruJS wiki!
 
-The type of cache in this project is passive. It loads necessary values into cache passively when needed in a get or getMultiple method. It works as LRU (an approximation actually, "second-chance" 2-hand version). 
+The type of cache in this project is passive, asynchronous, read-write cache. It loads necessary values into cache passively when needed in a get or getMultiple method. It works as LRU (an approximation actually, "second-chance" 2-hand version). When cache is not used anymore, latest bits of data should be written to backing-store by calling the ```flush(callback)``` method.
 
 The "data loading from backing-store" algorithm is given by user in cache declaration part like this:
 
