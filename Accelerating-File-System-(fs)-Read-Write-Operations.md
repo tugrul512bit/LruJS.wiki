@@ -111,7 +111,7 @@ function restartWithLRU(){
 
 restartWithoutLRU(restartWithLRU);
 ```
-Output:
+Output for cache size / dataset size = 0.95:
 ```
 without LRU: 380 milliseconds
 without LRU: 373 milliseconds
