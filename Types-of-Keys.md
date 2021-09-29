@@ -11,10 +11,12 @@ let Lru = require("./lrucache.js").Lru;
 
 let miss=0;
 let hit_miss = 0;
+let expiretime=100000000;
 let cache = new Lru(10000 /* enough to hold 100x100 pixels */, async function(key,callback){
+        // cache-read-miss function
 	miss++;
     	callback(key);
-},100000000 /* cache element lifetime milliseconds */);
+}, expiretime /* , cache-write-miss function with parameters (key,value,callback) */);
 
 let rep = 0;
 function test()
