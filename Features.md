@@ -8,4 +8,13 @@
 
 **Get Multiple:** Gets multiple values from multiple keys asynchronously to each other.
 
+** Get Multiple Awaitable**: Returns a Promise that is complete once the get operations are complete. 
+
+** Set Multiple Awaitable**: Returns a Promise that is complete once the set operations are complete. 
+
+
+** Get Awaitable**: Returns a Promise that is complete once the get operation is complete. 
+
+** Set Awaitable**: Returns a Promise that is complete once the set operation is complete. 
+
 All get and set methods return the values they were given (or found) from callbacks to the caller.
