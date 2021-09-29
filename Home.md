@@ -7,15 +7,15 @@ The "data loading from backing-store" algorithm is given by user in cache declar
 ```JavaScript
 let cache = new Lru(100, async function(key,callback){
         // cache-miss data-retrieval from backing-store
-            // do something using key
-              // load data from a database or file
-              // or just compute some stuff that takes time
-        let result = myDataLoadAlgorithm(key);
-     	callback(result);
-},100000000 /* cache element lifetime milliseconds */);
+        redis.get(key, function(data,err){ callback(data); });
+
+},100000000 /* cache element lifetime milliseconds */, async function(key,value,callback){
+        // cache-write-miss data-save to backing-store
+        redis.set(key,value,function(err){ callback(); });
+});
 ```
 
-This async function is what cache-miss algorithm runs after finding a victim slot to fill with new data.
+With the two user-given cache-miss functions, cache can control a backing-store efficiently, keeping most frequently accessed items in RAM.
 
 Getting values is as easy as this: 
 
