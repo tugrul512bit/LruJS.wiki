@@ -2,6 +2,8 @@ Any type of key can be given. Underlying key-value storage is ```new Key()```. C
 
 Benchmark for 1000000 keys (in milliseconds unit):
 
+(test system is FX8150 at 2.1GHz + 1 channel ddr3 memory at 1600MHz + Ubuntu 18.04 LTS 64bit)
+
 ```JavaScript
 "use strict";
 
