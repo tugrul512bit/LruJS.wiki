@@ -15,7 +15,7 @@ let cache = new Lru(100, async function(key,callback){
 });
 ```
 
-With the two user-given cache-miss functions, cache can control a backing-store efficiently, keeping most frequently accessed items in RAM. Cache-read-miss function's callback requires a value to be given, cache-write-miss function's callback doesn't need parameter.
+With the two user-given cache-miss functions, cache can control a backing-store efficiently, keeping most frequently accessed items in RAM. Cache-read-miss function's callback requires a value to be given, cache-write-miss function's callback doesn't need parameter. These callbacks are required to be called after the backing-store operation is complete.
 
 Getting values is as easy as this: 
 
