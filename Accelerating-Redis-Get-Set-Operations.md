@@ -7,7 +7,7 @@ const redis = new Redis();
 
 // LRU cache
 let Lru = require("./lrucache.js").Lru;
-let num_cache_elements = 500;
+let num_cache_elements = 1500;
 let element_life_time_miliseconds = 1000;
 
 let cache = new Lru(num_cache_elements, async function(key,callback){
@@ -36,7 +36,7 @@ async function benchWithout(callback){
 			for(let j=0;j<N_concurrency;j++)
 			{
 				redis.set(randomKey(),i, function (err, result) {
-					redis.get(i, function (err, result) {
+					redis.get(randomKey(), function (err, result) {
 						ctr++;
 						if(ctr == N_concurrency)
 						{
@@ -60,7 +60,7 @@ async function benchWith(callback){
 			for(let j=0;j<N_concurrency;j++)
 			{
 				cache.set(randomKey(),i, function (result) {
-					cache.get(i, function (result) {
+					cache.get(randomKey(), function (result) {
 						ctr++;
 						if(ctr == N_concurrency)
 						{
