@@ -16,7 +16,7 @@ let cache = new Lru(10000 /* enough to hold 100x100 pixels */, async function(ke
         // cache-read-miss function
 	miss++;
     	callback(key);
-}, expiretime /* , cache-write-miss function with parameters (key,value,callback) */);
+}, expiretime /* , cache-write-miss function with parameters (key,value,callback) if cache.set(..) will be used */);
 
 let rep = 0;
 function test()
