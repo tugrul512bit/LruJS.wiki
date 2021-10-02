@@ -1,4 +1,4 @@
-Any type of key can be given. Underlying key-value storage is ```new Key()```. Cache-miss performance with Map is better than using plain object for mapping from keys to values. 
+Any type of key can be given. Underlying key-value storage is a circular buffer mapped by a ```Map```. Cache-miss performance with Map is better than using plain object for mapping from keys to values. Circular buffer is garbage-collection-friendly.
 
 Benchmark for 1000000 keys (in milliseconds unit):
 
