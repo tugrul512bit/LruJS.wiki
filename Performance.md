@@ -2,4 +2,4 @@ Performance depends mainly on the concurrency level and hardware. Concurrency le
 
 In benchmarks, maximum API performance was observable when backing-store had no asynchronous operation but only returning a single integer. **100% cache-hit** performance for reads and writes were **~1500 operations per millisecond **for 2.1GHz Fx8150. **100% cache-miss** performance was **850 operations per millisecond**. When a mixed and chaotic read+write workload is given, Javascript engine can not predict values and Js(NodeJs) optimization efficiency decreases to 500-600 operations per millisecond. This is on an old computer running at half frequency. For a new system at full speed, it should be able to do 1-2 million operations per second easily.
 
-100% cache-hit can be further optimized if there is no life-time requirement for items. Setting ```elementLifeTimeMs=0``` makes cache-hit API latency 5x less.
+100% cache-hit can be further optimized if there is no life-time requirement for items. Setting ```elementLifeTimeMs=0``` makes cache-hit API latency 5x less that is equivalent to 5-10 million per second.
