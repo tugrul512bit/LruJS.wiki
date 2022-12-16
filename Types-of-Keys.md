@@ -37,7 +37,7 @@ function test()
 test();
 ```
 
-Integer keys, all cache-hits:
+Integer keys, all cache-hits (including Math function computation latencies):
 
 ```
 704ms      cache hit=99.9%
